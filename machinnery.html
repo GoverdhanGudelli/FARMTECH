@@ -1,0 +1,145 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriTech Solutions - Dashboard</title>
+  <style>
+    button{
+      position: fixed;
+      background-color: gray;
+      position:top;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f1f8e9, #e8f5e9);
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: #c8e6c9;
+      padding: 1rem;
+    }
+    nav a {
+      text-decoration: none;
+      background: #4caf50;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: #388e3c;
+    }
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: url('images/farm-bg.jpg') no-repeat center center/cover;
+      color: white;
+      background-blend-mode: multiply;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+      color: #ffffff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    .grid-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h3 {
+      color: #2e7d32;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      color: #555;
+    }
+    footer {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AgriTech Solutions</h1>
+</header>
+
+<nav>
+  <a href="1. LandPreparation.html">Land Preparation</a>
+  <a href="2.Sowing&Planting.html">Sowing & Planting</a>
+  <a href="3.IrrigationEquipment.html">Irrigation</a>
+  <a href="4.CropCareEquipments.html">Crop Care</a>
+  <a href="5.HarvestEquipmnet.html">Harvesting</a>
+  <a href="6.PostHarvest.html">Post-Harvest</a>
+  <a href="7.StorageHandling.html">Storage</a>
+  <a href="8.Miscellaneous&SupportTools.html">Support Tools</a>
+</nav>
+<a href="homepage.html"><button>Back</button></a>
+<section class="hero">
+  <h2>Empowering Farmers with Smart Machinery Access</h2>
+  <p>Rent the right equipment from trusted owners. Boost your productivity today!</p>
+</section>
+
+<section class="grid-section">
+  <div class="card">
+    <h3>For Farmers</h3>
+    <p>Browse and book the equipment you need . Fast and simple!</p>
+  </div>
+  <div class="card">
+    <h3>For Owners</h3>
+    <p>List your machines and manage rentals easily. Earn and support agriculture.</p>
+  </div>
+  <div class="card">
+    <h3>Chatbot Assistance</h3>
+    <p>Need help? Use our AI chatbot for instant support and guidance.</p>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 FarmTech Solutions | All rights reserved
+</footer>
+
+</body>
+</html>

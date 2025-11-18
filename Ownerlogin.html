@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Login & Signup - FarmTech Solutions</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4fef4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-box {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1b5e20;
+      margin-bottom: 1rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 0.5rem 0 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background: #2e7d32;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Owner Login / Sign Up</h2>
+    <form id="ownerAuthForm">
+      <input type="text" placeholder="Full Name" id="ownerNameField" style="display: none;" />
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <input type="password" placeholder="Confirm Password" id="ownerConfirmField" style="display: none;" />
+
+      <select id="ownerType" style="display: none;">
+        <option value="individual">Individual Owner</option>
+        <option value="company">Company</option>
+      </select>
+
+      <button type="submit" id="ownerAuthBtn">Login</button>
+      <button type="button" onclick="toggleOwnerForm()" id="toggleOwnerBtn">Switch to Sign Up</button>
+    </form>
+  </div>
+
+  <script>
+    let isOwnerSignup = false;
+
+    function toggleOwnerForm() {
+      isOwnerSignup = !isOwnerSignup;
+
+      document.getElementById('ownerNameField').style.display = isOwnerSignup ? 'block' : 'none';
+      document.getElementById('ownerConfirmField').style.display = isOwnerSignup ? 'block' : 'none';
+      document.getElementById('ownerType').style.display = isOwnerSignup ? 'block' : 'none';
+
+      document.getElementById('ownerAuthBtn').textContent = isOwnerSignup ? 'Sign Up' : 'Login';
+      document.getElementById('toggleOwnerBtn').textContent = isOwnerSignup ? 'Switch to Login' : 'Switch to Sign Up';
+    }
+
+    document.getElementById('ownerAuthForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (isOwnerSignup) {
+        alert('Owner account created! Redirecting to add machinery dashboard...');
+      } else {
+        alert('Owner logged in! Redirecting to admin dashboard...');
+      }
+    });
+  </script>
+</body>
+</html>

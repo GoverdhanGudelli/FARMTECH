@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="icon" type="image/jpg" href="title_img.jpg">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgba(92, 138, 95,0.5);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, textarea {
+            width: 97%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #219150;
+        }
+        .contact-info {
+            text-align: center;
+            margin-top: 20px;
+        }
+        #back_btn{
+          width: 50px;
+          margin-left: 15in;
+          border-radius: 10px;
+         }
+         #anchor{
+            color: #27ae60;
+            text-decoration: none;
+            font-size: 18px;
+            margin-top: 20px;
+            cursor:move;
+            transition: color 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+         }
+         @media  (max-width: 480px) {
+            .container {
+                width: 100%;
+            }
+            #back_btn{
+            margin-left: 4.3in;
+             
+            }
+            #anchor{
+                margin-top: 0;
+            }
+            label, input, textarea {
+                width: 100%;
+            }
+            button {
+                margin-top: 15px;
+            }
+            #result {
+                margin-top: 20px;
+            }
+            #anchor {
+                font-size: 16px;
+                margin-left: 0;
+                
+            }
+            #back_btn {
+                font-size: 14px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            input[type="text"], input[type="email"], textarea {
+                height: 40px;
+            }
+            button {
+                height: 40px;
+            }
+            #result {
+                margin-bottom: 20px;
+            }
+         }
+    </style>
+</head>
+<body>
+    <a href="Interface.html" id="anchor"><button id="back_btn">back</button></a>
+    <div class="container">
+        <h2>Contact Us</h2>
+        <form method="POST" id="form">
+
+            <input type="hidden" name="access_key" value="33b9cf71-33aa-4370-98bc-088ba7115167">
+            <label for="name">Your Name</label>
+            <input type="text" name="name" id="name" placeholder="Enter Your Name" required>
+            <label for="email">Your Email</label>
+            <input type="email" name="email" id="email" placeholder="Enter your email" required>
+            <label for="message">Your Message</label>
+            <textarea name="message" id="message" rows="5" placeholder="Write your message here" required></textarea>
+            <button type="submit">Submit Form</button>
+            <div id="result"></div>
+        
+        </form>
+        <div class="contact-info">
+            <p><strong>Phone:</strong> +91 9391334841</p>
+            <p><strong>Email:</strong> FarmTechSolutions@gmail.com</p>
+            <p><strong>Address:</strong>Tadoor,Nagarkurnool, TG  </p>
+        </div>
+    </div>
+    <script>
+        const form = document.getElementById('form');
+        const result = document.getElementById('result');
+        
+        form.addEventListener('submit', function(e) {
+            const formData = new FormData(form);
+            e.preventDefault();
+        
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+        
+            result.innerHTML = "Please wait..."
+        
+            fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                })
+                .then(async (response) => {
+                    let json = await response.json();
+                    if (response.status == 200) {
+                        result.innerHTML = json.message;
+                    } else {
+                        console.log(response);
+                        result.innerHTML = json.message;
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+                    result.innerHTML = "Something went wrong!";
+                })
+                .then(function() {
+                    form.reset();
+                    setTimeout(() => {
+                        result.style.display = "none";
+                    }, 3000);
+                });
+        });
+        </script>
+</body>
+</html>

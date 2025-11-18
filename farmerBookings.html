@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriTech Solutions - Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f1f8e9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      padding: 2rem;
+      gap: 2rem;
+    }
+    .panel {
+      flex: 1 1 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+    }
+    .panel h2 {
+      color: #2e7d32;
+      border-bottom: 2px solid #c5e1a5;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    ul {
+      padding-left: 1rem;
+    }
+    li {
+      margin-bottom: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AgriTech Solutions - Dashboard</h1>
+    <p>Welcome! Choose a role below to view your dashboard.</p>
+  </header>
+
+  <div class="dashboard">
+    <!-- Farmer Panel -->
+    <div class="panel">
+      <h2>👨‍🌾 Farmer Dashboard</h2>
+      <ul>
+        <li>✔️ Booked: Tractor for 2 days (May 5 - May 7)</li>
+        <li>✔️ Booked: Sprayer for 1 day (May 10)</li>
+        <li>🔍 Recommended: Combine Harvester (₹2500/day)</li>
+        <li>🔍 Recommended: Seed Drill (₹800/day)</li>
+      </ul>
+     <a href="machinnery.html"> <button class="btn" onclick="alert('Redirect to equipment list')">Browse More Equipment</button></a>
+    </div>
+
+    <!-- Owner Panel -->
+    <!-- <div class="panel">
+      <h2>👨‍🔧 Owner Dashboard</h2>
+      <ul>
+        <li>📥 Request: Farmer Ramesh booked Rotavator (May 8 - May 9)</li>
+        <li>📥 Request: Farmer Sita booked Harrow (May 11 - May 13)</li>
+        <li>🛠️ Listed Equipment: Tractor, Rotavator, Plough</li>
+      </ul>
+      <button class="btn" onclick="alert('Redirect to add/edit page')">Add/Edit Equipment</button>
+    </div> -->
+  </div>
+</body>
+</html>

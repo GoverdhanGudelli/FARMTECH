@@ -1,0 +1,360 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriTech ChatBot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .chatbot-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      z-index: 999;
+      
+    }
+    .chatbot-box {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 300px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chatbot-header {
+      background: #2e7d32;
+      color: white;
+      padding: 0.8rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .chat-log {
+      padding: 1rem;
+      height: 250px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+    }
+    .chat-log div { margin-bottom: 10px; }
+    .user { text-align: right; color: #2e7d32; font-weight: bold; }
+    .bot { text-align: left; color: #333; }
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 0.75rem;
+      outline: none;
+    }
+    .chat-input button {
+      border: none;
+      background: #2e7d32;
+      color: white;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<button class="chatbot-toggle" onclick="toggleChat()">Chat with AgriBot 🌿</button>
+
+<div class="chatbot-box" id="chatBox">
+  <div class="chatbot-header">AgriBot - Ask Me Anything</div>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type your question...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function toggleChat() {
+    const box = document.getElementById("chatBox");
+    box.style.display = box.style.display === "flex" ? "none" : "flex";
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+    if (!message) return;
+
+    const chatLog = document.getElementById("chatLog");
+    chatLog.innerHTML += `<div class='user'>You: ${message}</div>`;
+    input.value = "";
+
+    Simple Bot Responses
+    let response = "Sorry, I didn’t understand that. Can you rephrase?";
+    const lower = message.toLowerCase();
+
+    if (lower.includes("hello") || lower.includes("hi")) {
+      response = "Hello! How can I help you today? 🌱";
+    } else if (lower.includes("book")) {
+      response = "To book equipment, browse categories and click 'Book Now'.";
+    } else if (lower.includes("what is agritech")) {
+      response = "AgriTech Solutions helps farmers rent machinery from nearby owners.";
+    } else if (lower.includes("contact") || lower.includes("owner")) {
+      response = "The owner will receive your booking via email directly.";
+    } else if (lower.includes("help") || lower.includes("support")) {
+      response = "You can ask me here or visit the Contact page for assistance.";
+    }
+
+    setTimeout(() => {
+      chatLog.innerHTML += `<div class='bot'>AgriBot: ${response}</div>`;
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }, 500);
+  }
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgriBot - Enhanced</title>
+  <style>
+    body {
+      background-color: #2e7d32;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e8f5e9, #a5d6a7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    h1 {
+      color:red;
+      margin-bottom: 0.1rem;
+      font-size: 2rem;
+    }
+
+    .chatbot-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 0.7rem 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      z-index: 999;
+      transition: all 0.3s ease;
+    }
+
+    .chatbot-toggle:hover {
+      background:orange;
+      transform: scale(1.05);
+    }
+    /* .chatbot-toggle{
+      background:orange;
+      transform: scale(1.05);
+    } */
+
+    .chatbot-box {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 300px;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .chatbot-header {
+      background: #2e7d32;
+      color: white;
+      padding: 0.8rem;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .chat-log {
+      padding: 1rem;
+      height: 250px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+    }
+
+    .chat-log div { margin-bottom: 10px; }
+    .user { text-align: right; color: #2e7d32; font-weight: bold; }
+    .bot { text-align: left; color: #333; }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 0.75rem;
+      outline: none;
+    }
+
+    .chat-input button {
+      border: none;
+      background: #2e7d32;
+      color: white;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+    }
+
+    .chat-input button:hover {
+      background: #1b5e20;
+    }
+
+    #faqBox {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      max-width: 300px;
+      z-index: 1000;
+    }
+
+    #faqBox h3 {
+      margin-top: 0;
+      color: #2e7d32;
+    }
+
+    #faqBox ul {
+      padding-left: 1.2rem;
+    }
+
+    #faqBox button {
+      margin-top: 0.5rem;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+    }
+    .home{
+      color: #4caf50;
+      text-align-last:right;
+    }
+  </style>
+</head>
+<body>
+  <a href="Interface.html" class="home"><button>Back</button></a>
+
+  <h1>Welcome to AgriBot 🌿</h1>
+  
+
+  <!-- FAQ Toggle -->
+  <button class="chatbot-toggle" style="left: 100px; bottom: 20px;right:100px;" onclick="toggleFAQ()">📋 FAQs</button>
+
+  <!-- ChatBot Toggle -->
+  <button class="chatbot-toggle" onclick="toggleChat()">Chat with AgriBot 🌿</button>
+
+  <!-- FAQ Section -->
+  <div id="faqBox">
+    <h3>Frequently Asked Questions</h3>
+    <ul>
+      <li><strong>How to book?</strong> – Go to Machinery and click "Book Now".</li>
+      <li><strong>Need help?</strong> – Use this chat or visit our Contact page.</li>
+      <li><strong>What is AgriTech?</strong> – A platform to rent farm machinery.</li>
+    </ul>
+    <button onclick="toggleFAQ()">Close</button>
+  </div>
+
+  <!-- ChatBot Box -->
+  <div class="chatbot-box" id="chatBox">
+    <div class="chatbot-header">AgriBot - Ask Me Anything</div>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type your question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const box = document.getElementById("chatBox");
+      box.style.display = box.style.display === "flex" ? "none" : "flex";
+    }
+
+    function toggleFAQ() {
+      const faqBox = document.getElementById("faqBox");
+      faqBox.style.display = faqBox.style.display === "block" ? "none" : "block";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      const message = input.value.trim();
+      if (!message) return;
+
+      const chatLog = document.getElementById("chatLog");
+      chatLog.innerHTML += `<div class='user'>You: ${message}</div>`;
+      input.value = "";
+
+      // Simple Bot Responses
+      let response = "Sorry, I didn’t understand that. Can you rephrase?";
+      const lower = message.toLowerCase();
+
+      if (lower.includes("hello") || lower.includes("hi")) {
+        response = "Hello! How can I help you today? 🌱";
+      } else if (lower.includes("book")) {
+        response = "To book equipment, browse categories and click 'Book Now'.";
+      } else if (lower.includes("what is agritech")) {
+        response = "AgriTech Solutions helps farmers rent machinery from nearby owners.";
+      } else if (lower.includes("contact") || lower.includes("owner")) {
+        response = "The owner will receive your booking via email directly.";
+      } else if (lower.includes("help") || lower.includes("support")) {
+        response = "You can ask me here or visit the Contact page for assistance.";
+      }
+
+      setTimeout(() => {
+        chatLog.innerHTML += `<div class='bot'>AgriBot: ${response}</div>`;
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }, 500);
+    }
+
+    window.addEventListener("load", () => {
+      const hour = new Date().getHours();
+      let greeting = "Welcome to AgriBot!";
+      if (hour < 12) greeting = "Good Morning! 🌞 Welcome to AgriBot!";
+      else if (hour < 18) greeting = "Good Afternoon! 🌾 How can I help?";
+      else greeting = "Good Evening! 🌙 How may I assist you?";
+
+      const headline = document.querySelector("h1");
+      if (headline) headline.innerText = greeting;
+    });
+  </script>
+
+</body>
+</html>
