@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTech Solutions</title>
+    <link rel="stylesheet" href="newone.css">
+    <style>
+        body{
+            background-image: url("InterfaceIMG.png");
+            background-position: top;
+            /* background-size: cover; */
+        }
+        .hero{
+            text-align: center;
+      padding: 3rem 2rem;
+      color: white;
+      background-blend-mode: multiply;
+      background-color: rgba(0, 0, 0, 0.5);
+        }
+       .hero h2{
+            font-weight: bold;
+            color: white;
+        }
+        .hero p{
+            font-weight: bold;
+            color: white;
+
+        }
+        .logo{
+            height: 1000px;
+            width: 50px;
+            
+        }
+        .hero{
+            text-align-last: right;
+        }
+        .msg{
+            text-align: center;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        .msg h2{
+            text-align: right;
+        }
+        .chatbot-toggle{
+            text-align: center;
+        }
+        .header {
+  background-color: #2e7d32; /* optional background */
+  padding: 0.1rem;
+  text-align: center;
+  color: white;
+  height: auto;
+}
+
+.header-message h2,
+.header-message p {
+  text-align: center;
+    margin: 0.5 rem 0;
+  color: white;
+  font-weight: bold;
+  
+}
+
+
+    </style>
+   
+</head>
+
+<body>
+    <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="machinnery.html">Machinery</a></li>
+          <li><a href="AboutPage.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="farmerBookings.html">Farmer's Dashboard</a></li>
+          <li><a href="Ownersdashboard.html"> Owner's Dashboard</a></li>
+
+          <li><a href="AgriBot.html">AgriBot</a></li>
+        </ul>
+      </nav>
+      
+      
+   
+    <header class="header">
+        <div class="logo-title">
+            <img src="LOGO2(small).png" alt="Logo" class="logo">
+            <h1>AgriTech Solutions</h1>
+
+           <div class="message"> <h2>---------------------------Connecting Machinery Owners with Farmers-----------------------</h2>
+            <p>-------------------------- Rent tractors, harvesters, and more – fast, easy.-----------------------</p>
+        </div> 
+
+        </div>
+        <!-- <button class="chatbot-toggle" onclick="toggleChat()">Chat Bot</button> -->
+         
+    </header>
+
+    <main>
+        <!-- <section class="hero">
+            <h2>Connecting Machinery Owners with Farmers</h2>
+            <p>Rent tractors, harvesters, and more – fast, easy, and no login required.</p>
+        </section> -->
+
+        <!-- <section class="machines">
+            <div class="machine-card">
+                <img src="tractor.jpg" alt="Tractor">
+                <h3>Tractor</h3>
+            </div>
+             <div class="machine-card">
+                <img src="harvester.jpg" alt="Harvester">
+                <h3>Harvester</h3>
+            </div> 
+            <div class="machine-card">
+                <img src="dozer.jpg" alt="Dozer">
+                <h3>Dozer</h3>
+            </div>
+        </section> -->
+    </main>
+    
+
+    <div id="chat-container" class="chat-container hidden">
+        <div class="chat-header">
+            <span>Need Help?</span>
+            <button onclick="toggleChat()">&times;</button>
+        </div>
+        <div id="chat-log" class="chat-log"></div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <!-- <a href="AgriBot.html"><button>oo</button></a> -->
+    <script src="newone.js">
+        
+    </script>
+</body>
+
+</html>
